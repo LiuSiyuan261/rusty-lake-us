@@ -30,20 +30,27 @@
   @keyframes bob { 0%,100%{ transform:translateY(0) rotate(-4deg);} 50%{ transform:translateY(-7px) rotate(3deg);} }
   .bottleFlash { filter:brightness(1.9) drop-shadow(0 0 12px rgba(255,240,190,.9)) !important; }
   /* subtitle */
-  #sub { position:absolute; left:0; right:0; bottom:86px; z-index:20; display:flex; justify-content:center; pointer-events:none; padding:0 6vw; }
-  #subText { background:rgba(8,8,6,.72); color:#E6E3C2; font-size:clamp(15px,2.6vmin,21px); letter-spacing:.06em;
-    padding:10px 22px; border-radius:3px; text-align:center; line-height:1.55; opacity:0; transition:opacity .45s ease; max-width:860px; }
+  #sub { position:absolute; left:0; right:0; bottom:14px; z-index:20; display:flex; justify-content:center; pointer-events:none; padding:0 6vw; }
+  #subText { background:rgba(8,8,6,.58); color:#E6E3C2; font-size:clamp(14px,2.3vmin,19px); letter-spacing:.06em;
+    padding:8px 18px; border-radius:3px; text-align:center; line-height:1.5; opacity:0; transition:opacity .45s ease; max-width:860px; }
   #subText.show { opacity:1; }
   #subText.herLine { color:#ffd9c2; font-size:clamp(17px,3vmin,24px); }
-  /* inventory */
-  #inv { position:absolute; left:0; right:0; bottom:0; height:78px; z-index:15; display:flex; align-items:center; gap:10px;
-    padding:8px 12px; background:linear-gradient(180deg, rgba(10,10,8,0), rgba(10,10,8,.88) 30%); overflow-x:auto; }
-  .item { flex:0 0 auto; width:56px; height:56px; border:1px solid rgba(216,214,184,.35); border-radius:4px; overflow:hidden;
+  /* inventory: collapsible right-edge drawer */
+  #inv { position:absolute; right:0; top:50%; z-index:15; display:flex; align-items:stretch; gap:0;
+    transform:translateY(-50%) translateX(calc(100% - 24px)); transition:transform .35s ease; }
+  #inv.open { transform:translateY(-50%) translateX(0); }
+  #invHandle { flex:0 0 24px; display:flex; align-items:center; justify-content:center; cursor:pointer;
+    background:rgba(12,12,10,.78); border:1px solid rgba(216,214,184,.35); border-right:none; border-radius:6px 0 0 6px;
+    color:#E6E3C2; font-size:11px; letter-spacing:.3em; writing-mode:vertical-rl; padding:12px 0; }
+  #invItems { display:flex; flex-direction:column; gap:8px; padding:10px 10px 10px 8px; max-height:72vh; overflow-y:auto;
+    background:rgba(12,12,10,.78); border:1px solid rgba(216,214,184,.35); border-right:none; }
+  #invItems:empty { display:none; }
+  .item { flex:0 0 auto; width:52px; height:52px; border:1px solid rgba(216,214,184,.35); border-radius:4px; overflow:hidden;
     cursor:pointer; background:#22231e; position:relative; }
   .item img { width:100%; height:100%; object-fit:cover; display:block; }
   .item.sel { border-color:#ffd98f; box-shadow:0 0 10px rgba(255,217,143,.55); }
   .item .nm { position:absolute; left:0; right:0; bottom:0; font-size:9px; text-align:center; background:rgba(0,0,0,.55); color:#E6E3C2; padding:1px 0; }
-  #tray { position:absolute; right:10px; bottom:86px; z-index:16; display:none; flex-direction:column; gap:8px; }
+  #tray { position:absolute; left:10px; bottom:14px; z-index:16; display:none; flex-direction:column; gap:8px; }
   .chip { background:rgba(20,20,16,.85); border:1px solid rgba(216,214,184,.4); color:#E6E3C2; border-radius:20px;
     padding:8px 16px; font-size:14px; letter-spacing:.08em; cursor:pointer; text-align:center; }
   .chip.sel { border-color:#ffd98f; color:#ffd98f; box-shadow:0 0 10px rgba(255,217,143,.4); }
@@ -62,11 +69,11 @@
   .screen { position:absolute; inset:0; z-index:30; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
   #menuScr { background:#000; }
   #menuScr img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.92; }
-  #playBtn { position:relative; z-index:2; margin-top:52vh; width:74px; height:74px; border-radius:50%; border:1px solid rgba(255,233,168,.75);
-    color:#ffe9a8; font-size:30px; display:flex; align-items:center; justify-content:center; cursor:pointer;
-    background:rgba(10,10,8,.45); box-shadow:0 0 24px rgba(255,220,130,.35); animation:pulse 2.4s ease-in-out infinite; }
-  @keyframes pulse { 0%,100%{ box-shadow:0 0 14px rgba(255,220,130,.25);} 50%{ box-shadow:0 0 30px rgba(255,220,130,.55);} }
-  #menuTitle { position:relative; z-index:2; margin-top:16px; font-size:15px; letter-spacing:.5em; color:rgba(230,227,194,.85); text-indent:.5em; }
+  #startHot { position:absolute; z-index:2; left:41%; top:52.5%; width:17.5%; height:13%; cursor:pointer; border-radius:2px;
+    animation:startGlow 2.2s ease-in-out infinite; }
+  #startHot:active { animation:none; box-shadow:0 0 0 2px rgba(255,240,200,.95), 0 0 34px 10px rgba(255,230,160,.75); background:rgba(255,240,200,.14); }
+  @keyframes startGlow { 0%,100%{ box-shadow:0 0 0 1px rgba(255,240,200,.25), 0 0 10px 2px rgba(255,230,160,.18); }
+    50%{ box-shadow:0 0 0 2px rgba(255,240,200,.8), 0 0 26px 8px rgba(255,230,160,.5); } }
   #creditsScr { background:radial-gradient(ellipse at 50% 40%, #1c1a13, #070706 75%); z-index:35; }
   #creditsScr h1 { font-size:clamp(20px,4vmin,30px); letter-spacing:.35em; text-indent:.35em; font-weight:500; margin-bottom:10px; }
   #creditsScr .fin { font-size:15px; letter-spacing:.6em; text-indent:.6em; color:rgba(230,227,194,.7); margin-bottom:34px; }
@@ -91,12 +98,11 @@
     <div id="navBack" class="nav">← 回房间</div>
     <div id="tray"></div>
     <div id="sub"><div id="subText"></div></div>
-    <div id="inv"></div>
+    <div id="inv"><div id="invHandle">道具</div><div id="invItems"></div></div>
     <div id="fadeBlack"></div>
     <div id="menuScr" class="screen">
       <img id="coverImg" alt="">
-      <div id="playBtn">▶</div>
-      <div id="menuTitle">锈湖 · 鹿与她的人类</div>
+      <div id="startHot"></div>
     </div>
     <div id="creditsScr" class="screen">
       <h1>锈湖 · 鹿与她的人类</h1>
@@ -205,11 +211,11 @@ function nextLine() {
   el.textContent = item.t;
   el.className = item.her ? "show herLine" : "show";
   clearTimeout(lineTimer);
-  lineTimer = setTimeout(nextLine, Math.max(2400, item.t.length * 130));
+  lineTimer = setTimeout(nextLine, Math.max(1700, item.t.length * 100));
 }
 $("sub").style.pointerEvents = "none";
 document.addEventListener("pointerdown", e => {
-  if (lineBusy && !e.target.closest(".item,.hs,.nav,.chip,.cbtn,#playBtn,#modal")) { clearTimeout(lineTimer); nextLine(); }
+  if (lineBusy && !e.target.closest(".item,.hs,.nav,.chip,.cbtn,#startHot,#invHandle,#modal")) { clearTimeout(lineTimer); nextLine(); }
 });
 
 /* modal */
@@ -237,7 +243,7 @@ const ITEMS = {
   needle: { icon:"needle", name:"新唱针", desc:"一根新的唱针。瓶子里的。" }
 };
 function renderInv() {
-  const inv = $("inv"); inv.innerHTML = "";
+  const inv = $("invItems"); inv.innerHTML = "";
   S.inv.forEach(id => {
     const d = document.createElement("div");
     d.className = "item" + (S.sel === id ? " sel" : "");
@@ -257,8 +263,11 @@ function tapItem(id) {
     say(ITEMS[id].desc); return;
   }
   S.sel = id; renderInv(); pokeIdle();
+  setTimeout(() => $("inv").classList.remove("open"), 700);
 }
-function give(id) { if (!S.inv.includes(id)) { S.inv.push(id); sfx("pickup"); renderInv(); } }
+function give(id) { if (!S.inv.includes(id)) { S.inv.push(id); sfx("pickup"); renderInv();
+  const inv = $("inv"); inv.classList.add("open"); setTimeout(() => inv.classList.remove("open"), 1300); } }
+$("invHandle").addEventListener("pointerdown", e => { e.stopPropagation(); sfx("click"); $("inv").classList.toggle("open"); });
 function take(id) { S.inv = S.inv.filter(x => x !== id); if (S.sel === id) S.sel = null; renderInv(); }
 function combinePhoto() {
   take("photoL"); take("photoR"); give("photo"); S.flags.photoJoined = true;
@@ -318,7 +327,7 @@ function pokeIdle() { lastPoke = Date.now(); }
 setInterval(() => {
   if (!S.started || lineBusy) return;
   const now = Date.now();
-  if (now - lastPoke < 80000 || now - lastHint < 90000) return;
+  if (now - lastPoke < 150000 || now - lastHint < 150000) return;
   const hint = currentHint();
   if (hint) { lastHint = now; say(hint); }
 }, 5000);
@@ -379,7 +388,6 @@ function tapLamp(which) {
     else say("灯灭了。她的眼睛在黑暗里发亮。");
   } else if (!S.dark && wasDark) {
     bgm("room");
-    say("灯亮了。");
   } else {
     say(S.lampL || S.lampR ? "灯灭了一盏。" : "灯灭了。");
   }
@@ -402,7 +410,7 @@ function tapPainting() {
     f.hasKey = true;
     showModal({ img: ICO.key, text:"画框松了。挪开画，后面藏着一个格子。\n一把黄铜钥匙。一张撕了一半的照片。" }, () => {
       give("key"); give("photoL");
-      say(["钥匙还很新。湖边的门，还锁着。", "湖边的门，还锁着。"]);
+      say("湖边的门，还锁着。");
     });
     return;
   }
@@ -429,7 +437,7 @@ function tapPlayer() {
   setTimeout(() => {
     if (S.scene !== "room") { bgm(S.scene === "lake" || S.scene === "shed" ? "lake" : "room", { restart:true }); return; }
     sfx("needle"); bgm("room", { restart:true });
-    say(["曲子停在了半路上。", "这首曲子，只剩一半了。", "她转过头了。她在听。"]);
+    say(["曲子停在了半路上。", "她转过头了。她在听。"]);
   }, 20000);
 }
 function tapPhone() {
@@ -452,7 +460,7 @@ function tapExit() {
     setScene("lake", 16/9); bgm("lake");
     if (!S.flags.lakeSeen) {
       S.flags.lakeSeen = true;
-      say(["雾贴着水面。湖的那一边看不见。", "码头尽头，有一间小棚屋。"]);
+      say("雾贴着水面。湖的那一边看不见。");
       if (S.flags.bottleReady && !S.flags.fogCleared) startBottlePuzzle();
     } else if (S.flags.bottleReady && !S.flags.fogCleared && !S.flags.bottlePlaying) {
       startBottlePuzzle();
@@ -566,7 +574,7 @@ function enterPainting() {
     setTimeout(() => {
       setScene("warm", 1571/1001); bgm("memory");
       $("fadeBlack").style.opacity = 0;
-      say(["还是这间屋子。光是暖的。", "茶还冒着气。花还开着。电话还没有沉默。", "有几样东西，不在原来的地方。"]);
+      say(["还是这间屋子。光是暖的。", "有几样东西，不在原来的地方。"]);
       renderTray();
     }, 1500);
   });
@@ -629,7 +637,7 @@ function tapWarmPlayer() {
       setTimeout(() => {
         setScene("room", 1571/1001);
         $("fadeBlack").style.opacity = 0;
-        say(["他还坐着。她还望着他。", "唱片转着。没有跳针。", "她开口了。",
+        say(["唱片转着。没有跳针。", "她开口了。",
              { t:"我听见了。每一次，都听见了。", her:true }, "……",
              "他站起来了。", "雾散了。湖面上有了光。"], () => {
           showModal({ img: IMG.photo, text:"画里的人，也往湖边去了。" }, () => {
@@ -652,12 +660,12 @@ function startGame() {
   setScene("room", 1571/1001);
   $("fadeBlack").style.opacity = 1;
   bgmStop();
-  say(["湖边的房子，一年四季都亮着一盏灯。", "他和她，住在里面。"], () => {
+  say(["湖边的房子，一年四季都亮着一盏灯。"], () => {
     $("fadeBlack").style.opacity = 0; bgm("room");
     say("他和她，在这间屋子里。");
   });
 }
-$("playBtn").addEventListener("pointerdown", e => { e.stopPropagation(); sfx("click"); startGame(); });
+$("startHot").addEventListener("pointerdown", e => { e.stopPropagation(); sfx("click"); startGame(); });
 $("btnReplay").addEventListener("pointerdown", e => { e.stopPropagation(); startGame(); });
 $("btnHome").addEventListener("pointerdown", e => { e.stopPropagation();
   $("creditsScr").style.display = "none"; $("menuScr").style.display = "flex"; bgm("menu", { restart:true }); });
